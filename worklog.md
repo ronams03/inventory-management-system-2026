@@ -161,3 +161,20 @@ Stage Summary:
   - PUT `/api/products/[id]` accepts partial body (only `quantity` for adjust-stock, or full body for edit).
   - POST `/api/orders` accepts `{ type, productId, supplierId, quantity, unitPrice, totalAmount, note, status }` and the backend assigns `orderNumber` (frontend doesn't send it for new orders).
 - No issues blocking. `bun run lint` passes with 0 errors / 0 warnings for these six files.
+
+---
+Task ID: 8
+Agent: orchestrator (Z.ai Code main)
+Task: Add comprehensive README + remove floating Next.js dev tools indicator
+
+Work Log:
+- Edited `next.config.ts` — added `devIndicators: false` to hide the floating Next.js dev tools button in the bottom corner.
+- Created `README.md` at project root with: What Is It, Key Features, Tech Stack & Languages, How It Works (architecture diagram), Project Structure, Prerequisites, How to Run (install/db:push/seed/dev/lint/build), Database & Seeding, full API Reference table, Keyboard Shortcuts, Screens & Sections, Styling & Theming notes.
+- Restarted the dev server so the next.config.ts change took effect.
+- Verified via Agent Browser: the floating "Open Next.js Dev Tools" button is gone, dashboard still renders with seeded data (low-stock table populated), zero console errors/warnings.
+- `bun run lint` passes clean.
+
+Stage Summary:
+- Files edited: `next.config.ts` (added `devIndicators: false`).
+- Files created: `README.md` (comprehensive project documentation).
+- No regressions; dev server healthy on port 3000.
