@@ -178,3 +178,34 @@ Stage Summary:
 - Files edited: `next.config.ts` (added `devIndicators: false`).
 - Files created: `README.md` (comprehensive project documentation).
 - No regressions; dev server healthy on port 3000.
+
+---
+Task ID: 9
+Agent: orchestrator (Z.ai Code main)
+Task: Implement functional Profile and Settings pages
+
+Work Log:
+- Added `profile` and `settings` to the `Section` type + `SECTION_LABELS` in `src/lib/store.ts`.
+- Created `src/lib/profile-store.ts` — zustand store with `persist` middleware (localStorage key `stockpilot-profile`). Holds name, email, phone, role, bio, location, timezone, avatarColor, memberSince, lastLogin, passwordChangedAt. Exports `AVATAR_COLORS`, `avatarColorClasses()`, `initialsFromName()`.
+- Created `src/lib/settings-store.ts` — zustand store with `persist` (key `stockpilot-settings`). Holds density, sidebarDefaultOpen, 5 notification toggles, inventory defaults (reorder level, unit, currency, low-stock threshold, autoStatusUpdate). Exports `CURRENCIES`, `TIMEZONES`.
+- Created `src/components/inventory/profile-view.tsx` — premium 2-column layout: 4 activity stat cards (fetched from /api/dashboard/stats), left profile summary card (avatar preview, role badge, contact info), right editable sections (Personal Information form, Avatar color swatches, Security/password change with validation). All saves persist to localStorage + toast feedback.
+- Created `src/components/inventory/settings-view.tsx` — 4-tab settings (Appearance/Notifications/Inventory/Account): real 3-way theme selector (Light/Dark/System via next-themes), density & sidebar toggles, 5 notification switches (auto-save), inventory defaults form with Save button, Account tab with Edit-profile/Sign-out shortcuts + Danger zone (Reset to defaults & Clear local data, both with AlertDialog confirm).
+- Updated `src/components/app-shell/app-sidebar.tsx` — UserCard now reads from `useProfile` store (mounted-gated to avoid hydration mismatch) so avatar initials + name + email reflect profile edits live; dropdown Profile/Settings items wired to `setSection('profile')`/`setSection('settings')` via `onSelect`.
+- Updated `src/app/page.tsx` — added `profile` and `settings` cases to the `ActiveView` switch.
+- Fixed a client-side crash (stale `useTheme()` call left in profile-view after import cleanup) — removed the unused line.
+
+Browser verification (all passed):
+- Profile page renders with all sections; editing name → Save → sidebar user card instantly updates (e.g. "Admin User"→"Jordan Blake", initials "AD"→"JB").
+- Avatar color swatches apply live to sidebar avatar.
+- Password form validates (too-short + mismatch) and succeeds with toast on valid input.
+- Settings tabs all render; Light/Dark/System theme selector actually switches the app theme.
+- Notification toggle persisted to localStorage (verified `notifOrderStatus: true`).
+- Inventory defaults form + Account danger zone (AlertDialog confirm) functional.
+- Breadcrumb shows "StockPilot › Profile" / "StockPilot › Settings" correctly.
+- Profile persists across page reload (localStorage).
+- `bun run lint` passes clean; no console/runtime errors after the fix.
+
+Stage Summary:
+- Files created: `src/lib/profile-store.ts`, `src/lib/settings-store.ts`, `src/components/inventory/profile-view.tsx`, `src/components/inventory/settings-view.tsx`.
+- Files edited: `src/lib/store.ts`, `src/app/page.tsx`, `src/components/app-shell/app-sidebar.tsx`.
+- Profile & Settings are fully functional client-side (localStorage persistence), connected to the sidebar (live profile sync) and to next-themes (real theme switching).

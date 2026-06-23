@@ -15,6 +15,8 @@ import CategoriesView from '@/components/inventory/categories-view'
 import SuppliersView from '@/components/inventory/suppliers-view'
 import WarehousesView from '@/components/inventory/warehouses-view'
 import OrdersView from '@/components/inventory/orders-view'
+import ProfileView from '@/components/inventory/profile-view'
+import SettingsView from '@/components/inventory/settings-view'
 
 function ActiveView() {
   const { section } = useSection()
@@ -34,6 +36,10 @@ function ActiveView() {
       return <WarehousesView />
     case 'orders':
       return <OrdersView />
+    case 'profile':
+      return <ProfileView />
+    case 'settings':
+      return <SettingsView />
     default:
       return <DashboardView />
   }

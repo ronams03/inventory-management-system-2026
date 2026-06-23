@@ -7,7 +7,9 @@ export type Section =
   | "categories"
   | "suppliers"
   | "warehouses"
-  | "orders";
+  | "orders"
+  | "profile"
+  | "settings";
 
 interface SectionState {
   section: Section;
@@ -27,4 +29,6 @@ export const SECTION_LABELS: Record<Section, string> = {
   suppliers: "Suppliers",
   warehouses: "Warehouses",
   orders: "Orders",
+  profile: "Profile",
+  settings: "Settings",
 };

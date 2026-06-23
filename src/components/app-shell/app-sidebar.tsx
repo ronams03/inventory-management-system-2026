@@ -40,6 +40,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { useSection, type Section } from '@/lib/store'
+import { useProfile, avatarColorClasses, initialsFromName } from '@/lib/profile-store'
 import { cn } from '@/lib/utils'
 
 type NavItem = {
@@ -141,6 +142,16 @@ function NavGroup({
 function UserCard() {
   const { state } = useSidebar()
   const collapsed = state === 'collapsed'
+  const { setSection } = useSection()
+  const { profile } = useProfile()
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
+  const name = mounted ? profile.name : 'Admin User'
+  const email = mounted ? profile.email : 'admin@stockpilot.io'
+  const color = mounted ? profile.avatarColor : 'primary'
+
+  const go = (s: Section) => () => setSection(s)
 
   return (
     <SidebarFooter className="pb-2">
@@ -156,17 +167,22 @@ function UserCard() {
             )}
           >
             <Avatar className="size-7 shrink-0 ring-1 ring-border">
-              <AvatarFallback className="bg-primary/15 text-[11px] font-semibold text-primary">
-                AD
+              <AvatarFallback
+                className={cn(
+                  'bg-primary/15 text-[11px] font-semibold text-primary',
+                  avatarColorClasses(color)
+                )}
+              >
+                {initialsFromName(name) || 'AD'}
               </AvatarFallback>
             </Avatar>
             {!collapsed && (
               <div className="flex min-w-0 flex-1 flex-col leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate text-xs font-medium text-sidebar-foreground">
-                  Admin User
+                  {name}
                 </span>
                 <span className="truncate text-[10px] text-muted-foreground">
-                  admin@stockpilot.io
+                  {email}
                 </span>
               </div>
             )}
@@ -177,22 +193,27 @@ function UserCard() {
         </DropdownMenuTrigger>
         <DropdownMenuContent side="top" align="end" className="w-60">
           <DropdownMenuLabel className="flex flex-col gap-0.5">
-            <span className="text-sm font-medium">Admin User</span>
+            <span className="text-sm font-medium">{name}</span>
             <span className="text-xs font-normal text-muted-foreground">
-              admin@stockpilot.io
+              {email}
             </span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuItem onSelect={go('profile')}>
             <User className="size-4" />
             Profile
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem onSelect={go('settings')}>
             <Settings className="size-4" />
             Settings
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-destructive focus:text-destructive">
+          <DropdownMenuItem
+            className="text-destructive focus:text-destructive"
+            onSelect={() => {
+              // Demo sign-out
+            }}
+          >
             <LogOut className="size-4" />
             Sign out
           </DropdownMenuItem>
