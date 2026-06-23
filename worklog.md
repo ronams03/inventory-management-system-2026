@@ -209,3 +209,21 @@ Stage Summary:
 - Files created: `src/lib/profile-store.ts`, `src/lib/settings-store.ts`, `src/components/inventory/profile-view.tsx`, `src/components/inventory/settings-view.tsx`.
 - Files edited: `src/lib/store.ts`, `src/app/page.tsx`, `src/components/app-shell/app-sidebar.tsx`.
 - Profile & Settings are fully functional client-side (localStorage persistence), connected to the sidebar (live profile sync) and to next-themes (real theme switching).
+
+---
+Task ID: 10
+Agent: orchestrator (Z.ai Code main)
+Task: Add README image collage of all pages
+
+Work Log:
+- Created `screenshots/` directory and captured 9 full-page screenshots of the running app at 1440x900 in dark mode (default theme) using agent-browser: Dashboard, Products, Inventory, Categories, Suppliers, Warehouses, Orders, Profile, Settings.
+- Profile and Settings accessed via the sidebar user-card dropdown menu.
+- Created `scripts/build-collage.py` (Python + PIL) that composites the 9 screenshots into a 3×3 grid collage (2508x1800) with: cold-blueish dark background matching the app theme, labeled header bars above each cell with accent dots, rounded-corner image cells with subtle border rings, 18px gaps, 36px outer padding.
+- Output saved to `public/readme-collage.png` (994 KB).
+- Updated `README.md`: (1) added the hero collage image right after the title with a centered caption; (2) added a new "Screenshots" section to the ToC and the body with a summary table of all 9 screens + a collapsible `<details>` gallery linking to each individual screenshot in `./screenshots/`; (3) added a note about capture resolution/theme.
+- Verified the collage is a valid PNG (2508x1800 RGB) that renders correctly in the browser.
+
+Stage Summary:
+- Files created: `screenshots/01-dashboard.png` … `screenshots/09-settings.png` (9 images), `scripts/build-collage.py`, `public/readme-collage.png`.
+- Files edited: `README.md` (hero collage + Screenshots section).
+- Collage is a 3×3 grid of all nine StockPilot sections, themed to match the cold-blueish dark UI.

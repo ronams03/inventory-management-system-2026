@@ -2,11 +2,18 @@
 
 A modern, premium **Inventory Management System** built with a cold blueish dark/white aesthetic. Features a collapsible sidebar, breadcrumb navbar, full dark mode, borderless "no edge color" cards, and fully functional modals across every section.
 
+<p align="center">
+  <img src="./public/readme-collage.png" alt="StockPilot — All screens collage" width="100%" />
+</p>
+
+<p align="center"><em>A 3×3 collage of all nine sections — Dashboard, Products, Inventory, Categories, Suppliers, Warehouses, Orders, Profile, and Settings.</em></p>
+
 ---
 
 ## 📖 Table of Contents
 
 - [What Is It](#-what-is-it)
+- [Screenshots](#-screenshots)
 - [Key Features](#-key-features)
 - [Tech Stack & Languages](#-tech-stack--languages)
 - [How It Works](#-how-it-works)
@@ -32,6 +39,60 @@ A modern, premium **Inventory Management System** built with a cold blueish dark
 - Adjust stock in seconds with a dedicated quick-adjust modal
 
 It ships with a seeded demo dataset (5 categories, 5 suppliers, 4 warehouses, 17 products, and ~42 orders spread over the last 60 days) so you can explore every screen immediately.
+
+---
+
+## 📸 Screenshots
+
+The hero collage above shows all nine sections at a glance. Below is the full set of individual screenshots — each one a live capture from the running app in dark mode.
+
+| # | Screen | What's shown |
+|---|--------|--------------|
+| 1 | **Dashboard** | KPI stat cards, sales-vs-purchases area chart, inventory-by-category donut, low-stock table, recent orders |
+| 2 | **Products** | Filterable product table with category/status badges, stock levels, and Add/Edit/Delete modals |
+| 3 | **Inventory** | Stock-health progress bars, low-stock toggle, and quick-adjust stock modal (±1/±5/±10) |
+| 4 | **Categories** | Grid view of category cards with color swatches and product counts (plus a Table view tab) |
+| 5 | **Suppliers** | Contact directory with avatars, mailto links, and product counts per supplier |
+| 6 | **Warehouses** | Capacity and utilization bars for each warehouse facility |
+| 7 | **Orders** | Purchase/Sale/Transfer orders with type/status badges, auto-calculated totals, and filters |
+| 8 | **Profile** | Editable personal info, avatar color picker, password/security section, and activity stats |
+| 9 | **Settings** | Tabbed preferences — Appearance (theme), Notifications, Inventory defaults, and Account danger zone |
+
+### Full-resolution individual screenshots
+
+<details>
+<summary>Click to expand the full image gallery</summary>
+
+#### 1. Dashboard
+![Dashboard](./screenshots/01-dashboard.png)
+
+#### 2. Products
+![Products](./screenshots/02-products.png)
+
+#### 3. Inventory
+![Inventory](./screenshots/03-inventory.png)
+
+#### 4. Categories
+![Categories](./screenshots/04-categories.png)
+
+#### 5. Suppliers
+![Suppliers](./screenshots/05-suppliers.png)
+
+#### 6. Warehouses
+![Warehouses](./screenshots/06-warehouses.png)
+
+#### 7. Orders
+![Orders](./screenshots/07-orders.png)
+
+#### 8. Profile
+![Profile](./screenshots/08-profile.png)
+
+#### 9. Settings
+![Settings](./screenshots/09-settings.png)
+
+</details>
+
+> 💡 All screenshots captured at 1440×900 in dark mode (the default theme). The same screens adapt automatically to light mode and to mobile widths (where the sidebar becomes a slide-out sheet).
 
 ---
 
